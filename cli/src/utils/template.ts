@@ -68,12 +68,12 @@ function renderFrontmatter(frontmatter: Record<string, string> | null): string {
 export async function renderSkillFile(config: PlatformConfig): Promise<string> {
     const templateFile = config.template || 'skill-content.md';
     let content = await loadTemplate(`base/${templateFile}`);
-    const scriptDir = config.folderStructure.skillPath.includes('/') ? dirname(config.scriptPath) : config.scriptPath;
+    const scriptDir = dirname(config.scriptPath);
 
     let quickReferenceContent = '';
     if (config.sections.quickReference) {
         quickReferenceContent = await loadTemplate('base/quick-reference.md');
-        quickReferenceContent = quickReferenceContent.replace(/\{\{SCRIPT_PATH\}\}/g, config.scriptPath);
+        quickReferenceContent = quickReferenceContent.replace(/\{\{SCRIPT_PATH\}\}/g, scriptDir);
     }
 
     const frontmatter = renderFrontmatter(config.frontmatter);
@@ -82,7 +82,7 @@ export async function renderSkillFile(config: PlatformConfig): Promise<string> {
     content = content
         .replace(/\{\{TITLE\}\}/g, config.title)
         .replace(/\{\{DESCRIPTION\}\}/g, config.description)
-        .replace(/\{\{SCRIPT_PATH\}\}/g, config.scriptPath)
+        .replace(/\{\{SCRIPT_PATH\}\}/g, scriptDir)
         .replace(/\{\{SKILL_OR_WORKFLOW\}\}/g, config.skillOrWorkflow)
         .replace(/\{\{QUICK_REFERENCE\}\}/g, quickRefWithNewline);
 
@@ -122,17 +122,19 @@ async function ensureSharedExists(targetDir: string): Promise<boolean> {
 async function generateRulesFile(
     targetDir: string,
     config: PlatformConfig
-): Promise<void> {
-    if (!config.rulesFile) return;
+): Promise<number> {
+    if (!config.rulesFile) return 0;
 
     const rulesDir = join(ASSETS_DIR, 'templates', 'base', 'rules');
-    if (!await exists(rulesDir)) return;
+    if (!await exists(rulesDir)) {
+        throw new Error(`Rules directory not found: ${rulesDir}`);
+    }
 
     const ruleFiles = (await readdir(rulesDir))
         .filter(f => f.endsWith('.md'))
         .sort();
 
-    if (ruleFiles.length === 0) return;
+    if (ruleFiles.length === 0) return 0;
 
     if (config.rulesFile.mode === 'append') {
         const rulesFilePath = join(targetDir, config.rulesFile.path);
@@ -143,7 +145,7 @@ async function generateRulesFile(
         if (await exists(rulesFilePath)) {
             existing = await readFile(rulesFilePath, 'utf-8');
             if (existing.includes('Android Pro Max — Agent Rules')) {
-                return;
+                return 0;
             }
             existing += '\n\n';
         }
@@ -173,12 +175,14 @@ async function generateRulesFile(
             await writeFile(targetPath, content, 'utf-8');
         }
     }
+    
+    return ruleFiles.length;
 }
 
 export async function generatePlatformFiles(
     targetDir: string,
     aiType: string
-): Promise<string[]> {
+): Promise<{ folders: string[]; rulesCount: number }> {
     const config = await loadPlatformConfig(aiType);
     const createdFolders: string[] = [];
 
@@ -204,23 +208,25 @@ export async function generatePlatformFiles(
         }
     }
 
-    await generateRulesFile(targetDir, config);
+    const rulesCount = await generateRulesFile(targetDir, config);
 
-    return createdFolders;
+    return { folders: createdFolders, rulesCount };
 }
 
-export async function generateAllPlatformFiles(targetDir: string): Promise<string[]> {
+export async function generateAllPlatformFiles(targetDir: string): Promise<{ folders: string[]; rulesCount: number }> {
     const allFolders = new Set<string>();
+    let totalRules = 0;
 
     for (const aiType of Object.keys(AI_TO_PLATFORM)) {
         try {
-            const folders = await generatePlatformFiles(targetDir, aiType);
+            const { folders, rulesCount } = await generatePlatformFiles(targetDir, aiType);
             folders.forEach(f => allFolders.add(f));
+            totalRules += rulesCount;
         } catch {
         }
     }
 
-    return Array.from(allFolders);
+    return { folders: Array.from(allFolders), rulesCount: totalRules };
 }
 
 export function getSupportedAITypes(): string[] {

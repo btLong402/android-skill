@@ -50,11 +50,16 @@ export async function initCommand(options: InitOptions): Promise<void> {
 
     try {
         let copiedFolders: string[];
+        let totalRules: number;
 
         if (aiType === 'all') {
-            copiedFolders = await generateAllPlatformFiles(cwd);
+            const result = await generateAllPlatformFiles(cwd);
+            copiedFolders = result.folders;
+            totalRules = result.rulesCount;
         } else {
-            copiedFolders = await generatePlatformFiles(cwd, aiType);
+            const result = await generatePlatformFiles(cwd, aiType);
+            copiedFolders = result.folders;
+            totalRules = result.rulesCount;
         }
 
         spinner.succeed('Generated from templates!');
@@ -64,6 +69,10 @@ export async function initCommand(options: InitOptions): Promise<void> {
         copiedFolders.forEach(folder => {
             console.log(`  ${chalk.green('+')} ${folder}`);
         });
+
+        if (totalRules > 0) {
+            logger.info(`Generated/Updated ${chalk.cyan(totalRules)} Expert Rules.`);
+        }
 
         console.log();
         logger.success('Android Pro Max Skill installed successfully!');
