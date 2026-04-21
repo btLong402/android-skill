@@ -1,0 +1,26 @@
+{
+  "platform": "antigravity",
+  "displayName": "Antigravity / Generic Agent",
+  "installType": "full",
+  "folderStructure": {
+    "root": ".agents",
+    "skillPath": "skills/android-pro-max",
+    "filename": "SKILL.md"
+  },
+  "scriptPath": "skills/android-pro-max/scripts/search.py",
+  "frontmatter": {
+    "name": "android-pro-max",
+    "description": "Android design intelligence. Compose, Kotlin, packages, patterns, architecture, UI/UX best practices."
+  },
+  "sections": {
+    "quickReference": true
+  },
+  "template": "skill-content-10k.md",
+  "title": "android-pro-max",
+  "description": "Android development guide with Compose components, Kotlin libraries, patterns, architecture, performance, and UI/UX best practices.",
+  "skillOrWorkflow": "Skill",
+  "rulesFile": {
+    "path": ".agents/rules/android-pro-max.md",
+    "mode": "create"
+  }
+}

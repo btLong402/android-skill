@@ -1,0 +1,15 @@
+path_pattern,layer,responsibility_description,allowed_dependencies,tech_stack_note
+feature/*/presentation/,Presentation,"Screens, ViewModels, UI state, navigation events. Composable functions and UI-related models.",Domain layer only (via UseCase/Repository interface),Use StateFlow for state and Channel for one-shot events
+feature/*/domain/,Domain,"Business rules, use cases, domain models. Platform-agnostic. No Android imports.",Nothing (pure Kotlin),Keep use cases thin - single responsibility
+feature/*/data/,Data,"Repositories implementation, data sources, DTOs, mappers, API services.",Domain layer (implements interfaces),Map DTOs to domain models at repository boundary
+feature/*/data/remote/,Data - Remote,"API services, remote data sources, network DTOs.",OkHttp/Retrofit/Ktor + Domain interfaces,Use suspend functions for all network calls
+feature/*/data/local/,Data - Local,"Room DAOs, DataStore, local data sources, cached entities.",Room/DataStore + Domain interfaces,Use Flow for reactive local queries
+feature/*/data/mapper/,Data - Mapper,"DTO-to-Entity and Entity-to-Domain mappers.",Domain models + Data DTOs,Keep mappers as extension functions
+core/ui/,Core - UI,"Shared composables, theme, design tokens, reusable components.",Compose + Material 3,All composables should be @Preview-able
+core/util/,Core - Utility,"Extension functions, date/string formatters, constants.",Pure Kotlin (no Android framework),Keep utilities pure and testable
+core/network/,Core - Network,"HTTP client setup, interceptors, base API config.",OkHttp/Retrofit,Auth interceptor + logging interceptor here
+core/di/,Core - DI,"Hilt modules, provides, bindings for shared dependencies.",Hilt/Koin,SingletonComponent for app-wide deps
+core/navigation/,Core - Navigation,"Route definitions, shared navigation utilities.",Navigation Compose,Define routes as sealed class or enum
+core/testing/,Core - Testing,"Shared test utilities, fakes, fixtures.",JUnit + MockK/Mockito,Provide fake repositories and test data factories
+app/,App,"Application class, main activity, app-level DI setup.",All layers (composition root),Keep thin - just wiring
+buildSrc/ or build-logic/,Build,"Gradle convention plugins, version catalogs, dependency management.",Gradle API only,Use version catalog (libs.versions.toml)

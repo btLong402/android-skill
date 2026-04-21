@@ -1,0 +1,26 @@
+{
+  "platform": "opencode",
+  "displayName": "OpenCode",
+  "installType": "full",
+  "folderStructure": {
+    "root": ".opencode",
+    "skillPath": "skills/android-pro-max",
+    "filename": "SKILL.md"
+  },
+  "scriptPath": "skills/android-pro-max/scripts/search.py",
+  "frontmatter": {
+    "name": "android-pro-max",
+    "description": "Android design intelligence with searchable database"
+  },
+  "sections": {
+    "quickReference": true
+  },
+  "template": "skill-content.md",
+  "title": "android-pro-max",
+  "description": "Comprehensive Android development guide with searchable database of Compose components, Kotlin libraries, design patterns, architecture guidelines, performance optimization, accessibility, and UI/UX best practices.",
+  "skillOrWorkflow": "Skill",
+  "rulesFile": {
+    "path": ".opencode/rules/android-pro-max.md",
+    "mode": "create"
+  }
+}
