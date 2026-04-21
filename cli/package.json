@@ -1,6 +1,6 @@
 {
   "name": "android-pro-max-cli",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "CLI scaffold to install Android Pro Max skill for AI coding assistants",
   "type": "module",
   "files": [
