@@ -1,0 +1,23 @@
+{
+  "platform": "cursor",
+  "displayName": "Cursor",
+  "installType": "reference",
+  "folderStructure": {
+    "root": ".cursor",
+    "skillPath": "commands",
+    "filename": "android-pro-max.md"
+  },
+  "scriptPath": ".shared/android-pro-max/scripts/search.py",
+  "frontmatter": null,
+  "sections": {
+    "quickReference": true
+  },
+  "template": "skill-content.md",
+  "title": "android-pro-max",
+  "description": "Comprehensive Android development guide with searchable database of Compose components, Kotlin libraries, design patterns, architecture guidelines, performance optimization, accessibility, and UI/UX best practices.",
+  "skillOrWorkflow": "Workflow",
+  "rulesFile": {
+    "path": ".cursor/rules/android-pro-max.mdc",
+    "mode": "create"
+  }
+}

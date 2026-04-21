@@ -1,0 +1,26 @@
+{
+  "platform": "claude",
+  "displayName": "Claude Code",
+  "installType": "full",
+  "folderStructure": {
+    "root": ".claude",
+    "skillPath": "skills/android-pro-max",
+    "filename": "SKILL.md"
+  },
+  "scriptPath": "skills/android-pro-max/scripts/search.py",
+  "frontmatter": {
+    "name": "android-pro-max",
+    "description": "Android design intelligence. Compose, Kotlin, packages, patterns, architecture, performance optimization, accessibility, and UI/UX best practices. Actions: plan, build, create, design, implement, review, fix, improve, optimize, enhance, refactor, check Android code."
+  },
+  "sections": {
+    "quickReference": true
+  },
+  "template": "skill-content.md",
+  "title": "Android Pro Max - Android Design Intelligence",
+  "description": "Comprehensive Android development guide with searchable database of Compose components, Kotlin libraries, design patterns, architecture guidelines, performance optimization, accessibility, and UI/UX best practices.",
+  "skillOrWorkflow": "Skill",
+  "rulesFile": {
+    "path": "CLAUDE.md",
+    "mode": "append"
+  }
+}

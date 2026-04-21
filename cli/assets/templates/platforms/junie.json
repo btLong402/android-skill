@@ -1,0 +1,23 @@
+{
+  "platform": "junie",
+  "displayName": "JetBrains AI (Junie)",
+  "installType": "full",
+  "folderStructure": {
+    "root": ".junie",
+    "skillPath": "skills/android-pro-max",
+    "filename": "guidelines.md"
+  },
+  "scriptPath": "skills/android-pro-max/scripts/search.py",
+  "frontmatter": null,
+  "sections": {
+    "quickReference": true
+  },
+  "template": "skill-content.md",
+  "title": "Android Pro Max - Android Design Intelligence",
+  "description": "Comprehensive Android development guide with searchable database of Compose components, Kotlin libraries, design patterns, architecture guidelines, performance optimization, accessibility, and UI/UX best practices.",
+  "skillOrWorkflow": "Skill",
+  "rulesFile": {
+    "path": ".junie/rules/android-pro-max.md",
+    "mode": "create"
+  }
+}

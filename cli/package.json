@@ -1,15 +1,20 @@
 {
   "name": "android-pro-max-cli",
-  "version": "1.0.1",
-  "description": "CLI scaffold to install Android Pro Max skill for AI coding assistants",
+  "version": "1.1.0",
+  "description": "CLI to install Android Pro Max skill for AI coding assistants",
   "type": "module",
+  "bin": {
+    "android-pro-max": "./dist/index.js"
+  },
   "files": [
     "dist",
+    "assets",
     "LICENSE"
   ],
   "scripts": {
     "build": "tsc",
-    "dev": "npx ts-node --esm src/index.ts"
+    "dev": "npx ts-node --esm src/index.ts",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "android",
@@ -18,8 +23,15 @@
     "clean-architecture",
     "material3",
     "ai",
-    "skill"
+    "skill",
+    "claude",
+    "cursor",
+    "windsurf",
+    "copilot",
+    "gemini",
+    "trae"
   ],
+  "author": "",
   "license": "MIT",
   "dependencies": {
     "commander": "^12.1.0",

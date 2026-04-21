@@ -1,0 +1,23 @@
+{
+  "platform": "windsurf",
+  "displayName": "Windsurf",
+  "installType": "reference",
+  "folderStructure": {
+    "root": ".windsurf",
+    "skillPath": "skills",
+    "filename": "android-pro-max.md"
+  },
+  "scriptPath": ".shared/android-pro-max/scripts/search.py",
+  "frontmatter": null,
+  "sections": {
+    "quickReference": true
+  },
+  "template": "skill-content.md",
+  "title": "android-pro-max",
+  "description": "Comprehensive Android development guide with searchable database of Compose components, Kotlin libraries, design patterns, architecture guidelines, performance optimization, accessibility, and UI/UX best practices.",
+  "skillOrWorkflow": "Skill",
+  "rulesFile": {
+    "path": ".windsurf/rules/android-pro-max.md",
+    "mode": "create"
+  }
+}
